@@ -102,7 +102,26 @@ Add two fields to the sim's `ParamConfig`, which become the `-search-n` and `-se
 	SearchAt int
 ```
 
-and handle them at the start of `RunNoGUI`:
+and apply a `Config` search job at the start of `ConfigSim`, before anything is configured from the config, so that it can change how the network is built (sizes, numbers of layers), not only the parameters that are applied at `Init`. `ConfigSim` runs before `RunNoGUI`, so a job applied in `RunNoGUI` would be too late for anything that `ConfigSim` uses:
+
+```go
+func (ss *Sim) ConfigSim() {
+	ss.applySearch()
+	...
+}
+
+// applySearch applies the search job of Params.SearchAt (1-based, if > 0)
+// to the Config, once.
+func (ss *Sim) applySearch() {
+	at := ss.Config.Params.SearchAt
+	if at <= 0 || ss.searchLabel != "" || ss.searchErr != nil {
+		return
+	}
+	ss.searchLabel, ss.searchErr = Search.ApplyTo(ss.Config, at-1)
+}
+```
+
+with `searchLabel string` and `searchErr error` fields in the `Sim`. Then handle the flags at the start of `RunNoGUI`:
 
 ```go
 	if ss.Config.Params.SearchN {
@@ -112,17 +131,16 @@ and handle them at the start of `RunNoGUI`:
 		}
 		return
 	}
-	if at := ss.Config.Params.SearchAt; at > 0 {
-		lbl, err := Search.ApplyTo(ss.Config, at-1)
-		if errors.Log(err) != nil {
+	if ss.Config.Params.SearchAt > 0 { // applied in ConfigSim
+		if errors.Log(ss.searchErr) != nil {
 			return
 		}
-		errors.Log(params.WriteJobLabel(lbl))
+		errors.Log(params.WriteJobLabel(ss.searchLabel))
 	}
 	ss.Init()
 ```
 
-Config parameters must be applied before they are used: here `Init` applies the config values to the network. Network parameter searches (`axon.ApplyLayerSearch` etc.) are applied after `Init` (which applies the params sheets) and before the runs start. [WriteJobLabel] saves the label in the `job.label` file of the job.
+Network parameter searches (`axon.ApplyLayerSearch` etc.) are applied in `RunNoGUI`, after `Init` (which applies the params sheets) and before the runs start. [WriteJobLabel] saves the label in the `job.label` file of the job. A test of a search should go through the same path, setting `SearchAt` before `ConfigSim`, rather than calling `ApplyTo` on a config: otherwise it will not catch a job that is applied too late.
 
 Check the jobs with `-nogui -search-n`, and run one with `-nogui -search-at 4` (plus short `-runs`, `-epochs` etc. arguments) to make sure that it applies the right value.
 
