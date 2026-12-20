@@ -13,7 +13,7 @@ const TweakTypesN TweakTypes = 2
 
 var _TweakTypesValueMap = map[string]TweakTypes{`Increment`: 0, `Log`: 1}
 
-var _TweakTypesDescMap = map[TweakTypes]string{0: `Increment increments around current value, e.g., if .5, generates .4 and .6`, 1: `Log uses the quasi-log scheme: 1, 2, 5, 10 etc, which only applies if value is one of those numbers.`}
+var _TweakTypesDocMap = map[TweakTypes]string{0: `Increment increments around current value, e.g., if .5, generates .4 and .6`, 1: `Log uses the quasi-log scheme: 1, 2, 5, 10 etc, which only applies if value is one of those numbers.`}
 
 var _TweakTypesMap = map[TweakTypes]string{0: `Increment`, 1: `Log`}
 
@@ -32,8 +32,8 @@ func (i TweakTypes) Int64() int64 { return int64(i) }
 // SetInt64 sets the TweakTypes value from an int64.
 func (i *TweakTypes) SetInt64(in int64) { *i = TweakTypes(in) }
 
-// Desc returns the description of the TweakTypes value.
-func (i TweakTypes) Desc() string { return enums.Desc(i, _TweakTypesDescMap) }
+// Doc returns the description of the TweakTypes value.
+func (i TweakTypes) Doc() string { return enums.Doc(i, _TweakTypesDocMap) }
 
 // TweakTypesValues returns all possible values for the type TweakTypes.
 func TweakTypesValues() []TweakTypes { return _TweakTypesValues }

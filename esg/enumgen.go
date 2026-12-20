@@ -13,7 +13,7 @@ const CondElsN CondEls = 5
 
 var _CondElsValueMap = map[string]CondEls{`CRule`: 0, `And`: 1, `Or`: 2, `Not`: 3, `SubCond`: 4}
 
-var _CondElsDescMap = map[CondEls]string{0: `CRule means Rule is name of a rule to evaluate truth value`, 1: ``, 2: ``, 3: ``, 4: `SubCond is a sub-condition expression`}
+var _CondElsDocMap = map[CondEls]string{0: `CRule means Rule is name of a rule to evaluate truth value`, 1: ``, 2: ``, 3: ``, 4: `SubCond is a sub-condition expression`}
 
 var _CondElsMap = map[CondEls]string{0: `CRule`, 1: `And`, 2: `Or`, 3: `Not`, 4: `SubCond`}
 
@@ -32,8 +32,8 @@ func (i CondEls) Int64() int64 { return int64(i) }
 // SetInt64 sets the CondEls value from an int64.
 func (i *CondEls) SetInt64(in int64) { *i = CondEls(in) }
 
-// Desc returns the description of the CondEls value.
-func (i CondEls) Desc() string { return enums.Desc(i, _CondElsDescMap) }
+// Doc returns the description of the CondEls value.
+func (i CondEls) Doc() string { return enums.Doc(i, _CondElsDocMap) }
 
 // CondElsValues returns all possible values for the type CondEls.
 func CondElsValues() []CondEls { return _CondElsValues }
@@ -54,7 +54,7 @@ const ElementsN Elements = 2
 
 var _ElementsValueMap = map[string]Elements{`RuleEl`: 0, `TokenEl`: 1}
 
-var _ElementsDescMap = map[Elements]string{0: `RuleEl means Value is name of a rule`, 1: `TokenEl means Value is a token to emit`}
+var _ElementsDocMap = map[Elements]string{0: `RuleEl means Value is name of a rule`, 1: `TokenEl means Value is a token to emit`}
 
 var _ElementsMap = map[Elements]string{0: `RuleEl`, 1: `TokenEl`}
 
@@ -73,8 +73,8 @@ func (i Elements) Int64() int64 { return int64(i) }
 // SetInt64 sets the Elements value from an int64.
 func (i *Elements) SetInt64(in int64) { *i = Elements(in) }
 
-// Desc returns the description of the Elements value.
-func (i Elements) Desc() string { return enums.Desc(i, _ElementsDescMap) }
+// Doc returns the description of the Elements value.
+func (i Elements) Doc() string { return enums.Doc(i, _ElementsDocMap) }
 
 // ElementsValues returns all possible values for the type Elements.
 func ElementsValues() []Elements { return _ElementsValues }
@@ -95,7 +95,7 @@ const RuleTypesN RuleTypes = 5
 
 var _RuleTypesValueMap = map[string]RuleTypes{`UniformItems`: 0, `ProbItems`: 1, `CondItems`: 2, `SequentialItems`: 3, `PermutedItems`: 4}
 
-var _RuleTypesDescMap = map[RuleTypes]string{0: `UniformItems is the default mutually exclusive items chosen at uniform random`, 1: `ProbItems has specific probabilities for each item`, 2: `CondItems has conditionals for each item, indicated by ?`, 3: `SequentialItems progresses through items in sequential order, indicated by |`, 4: `PermutedItems progresses through items in permuted order, indicated by $`}
+var _RuleTypesDocMap = map[RuleTypes]string{0: `UniformItems is the default mutually exclusive items chosen at uniform random`, 1: `ProbItems has specific probabilities for each item`, 2: `CondItems has conditionals for each item, indicated by ?`, 3: `SequentialItems progresses through items in sequential order, indicated by |`, 4: `PermutedItems progresses through items in permuted order, indicated by $`}
 
 var _RuleTypesMap = map[RuleTypes]string{0: `UniformItems`, 1: `ProbItems`, 2: `CondItems`, 3: `SequentialItems`, 4: `PermutedItems`}
 
@@ -114,8 +114,8 @@ func (i RuleTypes) Int64() int64 { return int64(i) }
 // SetInt64 sets the RuleTypes value from an int64.
 func (i *RuleTypes) SetInt64(in int64) { *i = RuleTypes(in) }
 
-// Desc returns the description of the RuleTypes value.
-func (i RuleTypes) Desc() string { return enums.Desc(i, _RuleTypesDescMap) }
+// Doc returns the description of the RuleTypes value.
+func (i RuleTypes) Doc() string { return enums.Doc(i, _RuleTypesDocMap) }
 
 // RuleTypesValues returns all possible values for the type RuleTypes.
 func RuleTypesValues() []RuleTypes { return _RuleTypesValues }

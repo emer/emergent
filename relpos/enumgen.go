@@ -13,7 +13,7 @@ const RelationsN Relations = 7
 
 var _RelationsValueMap = map[string]Relations{`NoRel`: 0, `RightOf`: 1, `LeftOf`: 2, `Behind`: 3, `FrontOf`: 4, `Above`: 5, `Below`: 6}
 
-var _RelationsDescMap = map[Relations]string{0: ``, 1: ``, 2: ``, 3: ``, 4: ``, 5: ``, 6: ``}
+var _RelationsDocMap = map[Relations]string{0: ``, 1: ``, 2: ``, 3: ``, 4: ``, 5: ``, 6: ``}
 
 var _RelationsMap = map[Relations]string{0: `NoRel`, 1: `RightOf`, 2: `LeftOf`, 3: `Behind`, 4: `FrontOf`, 5: `Above`, 6: `Below`}
 
@@ -32,8 +32,8 @@ func (i Relations) Int64() int64 { return int64(i) }
 // SetInt64 sets the Relations value from an int64.
 func (i *Relations) SetInt64(in int64) { *i = Relations(in) }
 
-// Desc returns the description of the Relations value.
-func (i Relations) Desc() string { return enums.Desc(i, _RelationsDescMap) }
+// Doc returns the description of the Relations value.
+func (i Relations) Doc() string { return enums.Doc(i, _RelationsDocMap) }
 
 // RelationsValues returns all possible values for the type Relations.
 func RelationsValues() []Relations { return _RelationsValues }
@@ -56,7 +56,7 @@ const XAlignsN XAligns = 3
 
 var _XAlignsValueMap = map[string]XAligns{`Left`: 0, `Middle`: 1, `Right`: 2}
 
-var _XAlignsDescMap = map[XAligns]string{0: ``, 1: ``, 2: ``}
+var _XAlignsDocMap = map[XAligns]string{0: ``, 1: ``, 2: ``}
 
 var _XAlignsMap = map[XAligns]string{0: `Left`, 1: `Middle`, 2: `Right`}
 
@@ -75,8 +75,8 @@ func (i XAligns) Int64() int64 { return int64(i) }
 // SetInt64 sets the XAligns value from an int64.
 func (i *XAligns) SetInt64(in int64) { *i = XAligns(in) }
 
-// Desc returns the description of the XAligns value.
-func (i XAligns) Desc() string { return enums.Desc(i, _XAlignsDescMap) }
+// Doc returns the description of the XAligns value.
+func (i XAligns) Doc() string { return enums.Doc(i, _XAlignsDocMap) }
 
 // XAlignsValues returns all possible values for the type XAligns.
 func XAlignsValues() []XAligns { return _XAlignsValues }
@@ -97,7 +97,7 @@ const YAlignsN YAligns = 3
 
 var _YAlignsValueMap = map[string]YAligns{`Front`: 0, `Center`: 1, `Back`: 2}
 
-var _YAlignsDescMap = map[YAligns]string{0: ``, 1: ``, 2: ``}
+var _YAlignsDocMap = map[YAligns]string{0: ``, 1: ``, 2: ``}
 
 var _YAlignsMap = map[YAligns]string{0: `Front`, 1: `Center`, 2: `Back`}
 
@@ -116,8 +116,8 @@ func (i YAligns) Int64() int64 { return int64(i) }
 // SetInt64 sets the YAligns value from an int64.
 func (i *YAligns) SetInt64(in int64) { *i = YAligns(in) }
 
-// Desc returns the description of the YAligns value.
-func (i YAligns) Desc() string { return enums.Desc(i, _YAlignsDescMap) }
+// Doc returns the description of the YAligns value.
+func (i YAligns) Doc() string { return enums.Doc(i, _YAlignsDocMap) }
 
 // YAlignsValues returns all possible values for the type YAligns.
 func YAlignsValues() []YAligns { return _YAlignsValues }
