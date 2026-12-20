@@ -40,7 +40,7 @@ type Rule struct { //git:add
 	Name string
 
 	// description / notes on rule
-	Desc string
+	Doc string
 
 	// type of rule -- how to choose the items
 	Type RuleTypes
@@ -187,8 +187,8 @@ func (rl *Rule) String() string {
 		return str
 	} else {
 		str := "\n\n"
-		if rl.Desc != "" {
-			str += "// " + rl.Desc + "\n"
+		if rl.Doc != "" {
+			str += "// " + rl.Doc + "\n"
 		}
 		str += rl.Name
 		switch rl.Type {

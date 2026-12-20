@@ -17,7 +17,7 @@ type Rules struct { //git:add
 	Name string
 
 	// description of this rule collection
-	Desc string
+	Doc string
 
 	// if true, will print out a trace during generation
 	Trace bool
@@ -68,8 +68,8 @@ func (rls *Rules) Gen() []string {
 // String generates string representation of all rules
 func (rls *Rules) String() string {
 	str := "Rules: " + rls.Name
-	if rls.Desc != "" {
-		str += ": " + rls.Desc
+	if rls.Doc != "" {
+		str += ": " + rls.Doc
 	}
 	str += "\n"
 	for _, rl := range rls.Map {

@@ -121,7 +121,7 @@ func (rls *Rules) ReadRules(r io.Reader) []error {
 			sz := len(rstack)
 			if sz > 0 {
 				cr, ci := rls.ParseAddItem(rstack, sp)
-				ci.SubRule = &Rule{Name: cr.Name + "SubRule", Desc: desc, Type: typ, RepeatP: rptp}
+				ci.SubRule = &Rule{Name: cr.Name + "SubRule", Doc: desc, Type: typ, RepeatP: rptp}
 				rstack = append(rstack, ci.SubRule)
 				ncond := nsp - 1
 				if typ == CondItems {
@@ -129,7 +129,7 @@ func (rls *Rules) ReadRules(r io.Reader) []error {
 				}
 				ci.Cond = rls.ParseConds(sp[:ncond])
 			} else {
-				nr := &Rule{Name: rnm, Desc: desc, Type: typ, RepeatP: rptp}
+				nr := &Rule{Name: rnm, Doc: desc, Type: typ, RepeatP: rptp}
 				rstack = append(rstack, nr)
 				rls.Add(nr)
 			}
