@@ -48,6 +48,7 @@ type Sim[C any] interface {
 // with [Config.Defaults].
 func Run[S, C any]() {
 	core.AppIcon = appIcon
+	SetPathEnv()
 	cfgC, cfg := NewConfig[C]()
 
 	bc := cfg.AsBaseConfig()

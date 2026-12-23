@@ -4,6 +4,21 @@ Docs: [GoDoc](https://pkg.go.dev/github.com/emer/emergent/egui)
 
 The [ra25](https://github.com/emer/axon/tree/main/sims/ra25) example has a fully updated implementation of this new GUI infrastructure.
 
+# File names in config files
+
+`egui.Run` sets these environment variables, if they are not already set, so that the same config file works wherever the sim is run, including in a job on a cluster:
+
+* `SIM_HOME` is the directory of the sim, whether it is run from there or from its command subdirectory (e.g., `ra25/ra25`).
+* `SIM_DATA` is the directory with the job directories: `$SIM_HOME/simdata/jobs` if it exists, and otherwise the parent of `SIM_HOME`, which it is for a job.
+
+For example:
+
+```toml
+StartWeights = "$SIM_DATA/ore00012/RA25_Base_000_000_00100.wts.gz"
+```
+
+The sim must call `egui.ExpandPath` on such a file name to open it.
+
 # Examples
 
 Here's the start of the main ConfigGUI method:
