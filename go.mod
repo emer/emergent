@@ -3,8 +3,8 @@ module github.com/emer/emergent/v2
 go 1.27.0
 
 require (
-	cogentcore.org/core v0.5.69
-	cogentcore.org/lab v0.2.33
+	cogentcore.org/core v0.5.70
+	cogentcore.org/lab v0.2.34
 	github.com/cogentcore/mvm v0.0.0-20261223123658-1b4fc96b6849
 	github.com/stretchr/testify v1.12.1
 	golang.org/x/exp v0.0.0-20260112195511-716be5621a96

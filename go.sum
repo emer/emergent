@@ -1,9 +1,9 @@
 codeberg.org/go-pdf/fpdf v0.11.1 h1:U8+coOTDVLxHIXZgGvkfQEi/q0hYHYvEHFuGNX2GzGs=
 codeberg.org/go-pdf/fpdf v0.11.1/go.mod h1:Y0DGRAdZ0OmnZPvjbMp/1bYxmIPxm0ws4tfoPOc4LjU=
-cogentcore.org/core v0.5.69 h1:uwcvX+TMDc9euFTX/Yapx2nFjqV9nzXimMJdgF+rpMo=
-cogentcore.org/core v0.5.69/go.mod h1:Bi1b6/3LQE1GuGpZD34OZzB7BwP9CFAN43oLa6VJqE0=
-cogentcore.org/lab v0.2.33 h1:rs/gES/7yg7wBBoxDGY8qBmkmzhjCAusJqBcIdZjAe4=
-cogentcore.org/lab v0.2.33/go.mod h1:B0gTXDlSOmdgGShfhR+sb+RFlzOGlSYBhRl1NNsMWS8=
+cogentcore.org/core v0.5.70 h1:FrG/r1Dxsneq0xOKFV6x40bI518l2uowpSUwiYwlhwM=
+cogentcore.org/core v0.5.70/go.mod h1:Bi1b6/3LQE1GuGpZD34OZzB7BwP9CFAN43oLa6VJqE0=
+cogentcore.org/lab v0.2.34 h1:FKx8iTj0KVPwXrB5iM9s0aXr6sG5HBmX4b/mYTb5+aE=
+cogentcore.org/lab v0.2.34/go.mod h1:nWGOGNcfLFBSyebTC2jX9YcTsPR6hlvsOqL8kHEH0Zg=
 git.sr.ht/~sbinet/overlayfs v0.1.1 h1:HvCHXT1cs8RMSjNLQXxPPosB2hgR3tRC8RniH0f3ESg=
 git.sr.ht/~sbinet/overlayfs v0.1.1/go.mod h1:TmrIWKlxyPJJ7vchTqk85DUcW6IDsIa7ONLvSGIw438=
 github.com/Bios-Marcel/wastebasket/v2 v2.0.3 h1:TkoDPcSqluhLGE+EssHu7UGmLgUEkWg7kNyHyyJ3Q9g=
