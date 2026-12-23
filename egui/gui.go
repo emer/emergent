@@ -161,13 +161,28 @@ func (gui *GUI) GoUpdateToolbar() {
 
 // LockGUI locks the GUI window, to prevent GUI updates from happening
 // while key data is being updated, such as when computing stats that
-// go in a plot. Returns the unlock function (no-op for no GUI).
+// go in a plot, including any other windows that tabs have been dragged
+// into (see [lab.Tabs]). Returns the unlock function (no-op for no GUI).
 // Never call from the GUI event loop (e.g., Init), which would deadlock.
 func (gui *GUI) LockGUI() func() {
 	if gui.Body == nil || !gui.Body.AsyncLockIfShown() {
 		return func() {}
 	}
-	return gui.Body.AsyncUnlock
+	unlock := gui.lockTabWindows()
+	return func() {
+		unlock()
+		gui.Body.AsyncUnlock()
+	}
+}
+
+// lockTabWindows locks any other windows that tabs have been dragged into,
+// returning the function that unlocks them, with the lock of the GUI window,
+// as in its event loop.
+func (gui *GUI) lockTabWindows() func() {
+	if gui.Tabs == nil {
+		return func() {}
+	}
+	return gui.Tabs.AsLab().LockWindows()
 }
 
 // NewGUIBody returns a new GUI, with an initialized Body by calling [gui.MakeBody].

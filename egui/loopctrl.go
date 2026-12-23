@@ -100,6 +100,7 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Stacks, prefix ...stri
 		Tooltip: "Initializes running and state for current mode.",
 		Active:  ActiveStopped,
 		Func: func() {
+			defer gui.lockTabWindows()()
 			loops.InitMode(curMode)
 		},
 	})

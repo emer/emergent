@@ -246,11 +246,12 @@ func (nv *NetView) GoUpdateView() {
 	if !nv.IsVisible() || !nv.HasLayers() {
 		return
 	}
-	sw := nv.scene
-	sw.Scene.AsyncLock()
-	nv.UpdateImpl()
-	sw.NeedsRender()
-	sw.Scene.AsyncUnlock()
+	// (not locked if it is closed, or moving into another window)
+	if sw := nv.scene; sw.AsyncLockIfShown() {
+		nv.UpdateImpl()
+		sw.NeedsRender()
+		sw.AsyncUnlock()
+	}
 	if core.TheApp.Platform() == system.Web {
 		time.Sleep(time.Millisecond) // critical to prevent hanging!
 	}
